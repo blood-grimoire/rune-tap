@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Rune Tap" width="280"></p>
+
 # Rune Tap
 
 **Status:** PROPOSED — named and mapped
