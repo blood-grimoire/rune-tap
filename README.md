@@ -2,12 +2,23 @@
 
 # Rune Tap
 
-**Status:** PROPOSED — named and mapped
-**Capabilities:** to be declared when designed
+**Status:** ✅ CAST — built and verified 2026-12-25
+**Capabilities:** `std.sys.Stdio` only — it mends what it is handed, nothing else.
 
-Self-heal, light: a recovery function that restores a tool or dataset to a known-good state from its own reserves.
+The clutch spell: light self-heal for bruised text. Datasets come back from foreign machines with CRLF endings, trailing whitespace, a stray BOM, blank-line runs, a missing final newline — Rune Tap restores them to a known-good state, and **nothing is silently rewritten: every mend is reported with its kind and count.**
 
-This repo is a chapter laid in the book — the spell is named, mapped, and waiting here for its casting. The full book lives in [blood-grimoire/grimoire](https://github.com/blood-grimoire/grimoire/blob/main/GRIMOIRE.md).
+```
+tap: all
+->  TAP mends=7 kinds=crlf:4,trailing_ws:1,blank_runs:1,final_newline:1
+```
+
+Ops: `bom` · `crlf` · `trailing_ws` · `blank_runs` · `final_newline` — or `all`. Unknown ops refuse the tap by name, exit 2. One honest note from the build: Blood's line engine always splits on CRLF or LF, so output endings are `\n` regardless — the `crlf` op governs whether that normalization is *counted and reported* as mends.
+
+## Receipts (2026-12-25)
+
+- `blood check` ok · `blood lint` 0 findings · `blood test` **4/4**
+- Cross-check: **80 randomized bruised texts** (mixed endings, BOMs, whitespace damage, blank runs) — mended text and mend reports match an independent Python implementation exactly
+- The build caught a real language truth: `lines()` treats CRLF as a line ending, so the crlf mend lives at the byte level, before any line work
 
 ## The law
 

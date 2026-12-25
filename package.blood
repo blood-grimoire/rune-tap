@@ -1,0 +1,5 @@
+Package {
+    name: "rune-tap"
+    version: "0.1.0"
+    entry: "rune_tap.main"
+}
